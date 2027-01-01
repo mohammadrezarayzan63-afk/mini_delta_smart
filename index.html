@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101c35"><link rel="manifest" href="./manifest.webmanifest"><title>DELTA MINI | لوستر هوشمند</title><style>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101c35"><link rel="manifest" href="./manifest.webmanifest"><title>DELTA MINI | چراغ هوشمند</title><style>
 :root{--bg:#101c35;--panel:#192b4c;--panel2:#213657;--gold:#e3b94f;--gold2:#f6d978;--txt:#f7f8fc;--muted:#b9c5d9;--line:#3a4c6d;--green:#45d49a;--red:#ff7474}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0c1730,#142747 55%,#0c1730);color:var(--txt);font-family:Tahoma,Arial,sans-serif;min-height:100vh}.wrap{max-width:560px;margin:auto;padding:16px 14px 36px}.head{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 15px;border-bottom:1px solid var(--line)}.brand{font-size:23px;font-weight:900;letter-spacing:2px;color:var(--gold)}.sub{font-size:13px;color:#fff;margin-top:4px}.logo{width:52px;height:52px;border:2px solid var(--gold);border-radius:16px;display:grid;place-items:center;color:var(--gold);font-size:28px;box-shadow:0 0 18px #e3b94f22}.clock{text-align:center;padding:18px 0 12px}.time{font-size:32px;font-weight:800;letter-spacing:1px;direction:ltr}.date{color:var(--gold2);font-size:14px;margin-top:7px}.connection{font-size:11px;color:var(--muted);margin-top:8px}.device{text-align:center;padding:10px 0 18px}.deviceName{font-size:19px;font-weight:bold;margin-bottom:15px}.power{width:124px;height:124px;border-radius:50%;border:2px solid #60708a;background:radial-gradient(circle at 35% 30%,#304665,#152541 70%);color:#aebbd0;display:grid;place-items:center;margin:auto;cursor:pointer;transition:.25s;box-shadow:0 7px 22px #0005}.power svg{width:53px;height:53px}.power.on{border:3px solid var(--gold2);color:#fff;background:radial-gradient(circle,#f8df8a 0%,#d9a82f 32%,#6f5522 70%,#172541 100%);box-shadow:0 0 10px #f6d978,0 0 28px #e3b94fbb,0 0 58px #e3b94f55,inset 0 0 18px #fff5}.state{display:inline-block;margin-top:13px;padding:6px 18px;border-radius:30px;background:#34435b;color:#c6d0df;font-size:12px}.state.on{background:#174b3c;color:#8df0c4;border:1px solid #2c9d75}.card{background:linear-gradient(145deg,#1b2e50,#142441);border:1px solid var(--line);border-radius:17px;padding:14px;margin:12px 0;box-shadow:0 8px 22px #0002}.cardTitle{font-weight:bold;color:var(--gold2);font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}.timerGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.timerBox{background:#0e1b33;border:1px solid #405274;border-radius:13px;padding:12px}.timerBox label{font-size:12px;color:#e9edf5;display:block;margin-bottom:9px}.timerBox input{width:100%;background:#253958;color:white;border:1px solid #53698b;border-radius:8px;padding:9px;text-align:center;font-size:17px;direction:ltr}.timerBox button,.goldBtn{width:100%;border:0;border-radius:9px;background:linear-gradient(135deg,#f5d879,#d7a83e);color:#17243c;font-weight:bold;padding:10px;margin-top:9px;cursor:pointer}.smallStatus{font-size:11px;color:var(--muted);margin-top:8px;min-height:16px}.day{background:#0e1b33;border:1px solid #344968;border-radius:12px;padding:11px;margin:9px 0}.dayTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.dayName{font-weight:bold}.switch{appearance:none;width:42px;height:23px;border-radius:20px;background:#53617a;position:relative;cursor:pointer;margin:0}.switch:checked{background:#b98c2f}.switch:before{content:'';position:absolute;width:17px;height:17px;border-radius:50%;background:white;top:3px;right:3px;transition:.2s}.switch:checked:before{right:22px}.times{display:grid;grid-template-columns:1fr 1fr;gap:8px}.times label{font-size:11px;color:var(--muted)}.times input,.field{width:100%;margin-top:5px;background:#253958;color:#fff;border:1px solid #53698b;border-radius:8px;padding:9px;direction:ltr}.actions{display:flex;gap:8px}.actions button{flex:1}.settingsToggle{display:flex;justify-content:space-between;align-items:center;color:var(--gold2);font-weight:bold;cursor:pointer}.hidden{display:none}.notice{font-size:11px;line-height:1.9;color:var(--muted);margin-top:9px}.footer{text-align:center;color:#8393ad;font-size:10px;margin:20px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#263b5c;border:1px solid var(--gold);padding:11px 18px;border-radius:12px;display:none;z-index:5;max-width:90%;font-size:13px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.voiceState{color:var(--muted);font-size:12px;line-height:1.8}
 
 /* DELTA MINI V6: suppress the transient square tap/focus frame around the round power key. */
@@ -32,6 +32,16 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:4px;}
   .datebar #dayText{font-size:15px}
   .datebar .clock{font-size:27px}
 }
+
+/* V10: one horizontal row directly below the logo. */
+.datebar{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:6px;direction:ltr;margin:8px 2px 20px;white-space:nowrap}
+.datebar .clock{grid-column:1;grid-row:1;justify-self:start;direction:ltr}
+.datebar #dateText{grid-column:2;grid-row:1;justify-self:center;direction:rtl;text-align:center;margin:0}
+.datebar #dayText{grid-column:3;grid-row:1;justify-self:end;direction:rtl;text-align:right;margin:0}
+@media(max-width:380px){.datebar #dateText,.datebar #dayText{font-size:14px}.datebar .clock{font-size:23px}}
+
+.datebar > span{display:block!important;min-width:0;white-space:nowrap!important;line-height:1.4!important;align-self:center!important;margin:0!important;}
+@media(max-width:430px){.datebar #clock{font-size:clamp(16px,5.4vw,24px)!important}.datebar #dateText,.datebar #dayText{font-size:clamp(12px,3.8vw,17px)!important}}
 </style></head><body><main class="wrap"><header class="topbar delta-topbar" aria-label="سربرگ دلتا">
   <div class="delta-brandbar">
     <div class="delta-logo-stack">
@@ -41,12 +51,11 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:4px;}
     </div>
   </div>
 </header>
-<div class="datebar" aria-label="تاریخ و ساعت">
-  <div><div id="dateText">—</div><div id="dayText" style="margin-top:5px">—</div></div>
-  <div class="clock" id="clock">--:--</div>
+<div class="datebar" aria-label="تاریخ و ساعت" style="display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;direction:ltr!important;width:100%;gap:6px;white-space:nowrap;">
+<span id="clock" style="flex:1;text-align:left;direction:ltr;">--:--</span><span id="dateText" style="flex:1.6;text-align:center;direction:rtl;">—</span><span id="dayText" style="flex:1;text-align:right;direction:rtl;">—</span>
 </div>
-<div class="connection" id="net">در حال اتصال به ماژول…</div><section class="device"><div class="deviceName">لوستر</div><button class="power" id="power" aria-label="روشن یا خاموش کردن لوستر"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M32 7v25"/><path d="M17 17a23 23 0 1 0 30 0"/></svg></button><div class="state" id="state">نامشخص</div></section>
-<section class="card"><div class="cardTitle">◷ تایمر معکوس</div><div class="timerGrid"><div class="timerBox"><label>روشن شدن پس از</label><input id="onDelay" type="number" min="1" max="10080" value="30"><div style="font-size:10px;color:#9eacc2;margin-top:5px">دقیقه</div><button onclick="setTimer('on')">تنظیم روشن شدن</button><div class="smallStatus" id="onTimerStatus">غیرفعال</div></div><div class="timerBox"><label>خاموش شدن پس از</label><input id="offDelay" type="number" min="1" max="10080" value="30"><div style="font-size:10px;color:#9eacc2;margin-top:5px">دقیقه</div><button onclick="setTimer('off')">تنظیم خاموش شدن</button><div class="smallStatus" id="offTimerStatus">غیرفعال</div></div></div><div class="notice">هر تایمر مستقل است. زمان‌بندی در حافظه ماژول اجرا می‌شود و به باز بودن برنامه گوشی وابسته نیست.</div></section>
+<div class="connection" id="net">در حال اتصال به ماژول…</div><section class="device"><div class="deviceName">چراغ</div><button class="power" id="power" aria-label="روشن یا خاموش کردن چراغ"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M32 7v25"/><path d="M17 17a23 23 0 1 0 30 0"/></svg></button><div class="state" id="state">نامشخص</div></section>
+<section class="card"><div class="cardTitle">◷ تایمر معکوس</div><div class="timerGrid"><div class="timerBox"><label>روشن شدن پس از</label><input id="onDelay" type="number" min="1" max="10080" value="30"><div style="font-size:10px;color:#9eacc2;margin-top:5px">دقیقه</div><button onclick="setTimer('on')">تنظیم روشن شدن</button><div class="smallStatus" id="onTimerStatus">غیرفعال</div></div><div class="timerBox"><label>خاموش شدن پس از</label><input id="offDelay" type="number" min="1" max="10080" value="30"><div style="font-size:10px;color:#9eacc2;margin-top:5px">دقیقه</div><button onclick="setTimer('off')">تنظیم خاموش شدن</button><div class="smallStatus" id="offTimerStatus">غیرفعال</div></div></div><div class="notice">هر تایمر مستقل است؛ با فرمان دستی لغو نمی‌شود. زمان‌بندی در حافظه ماژول اجرا می‌شود و به باز بودن برنامه گوشی وابسته نیست.</div></section>
 <section class="card"><div class="cardTitle">▦ تقویم هفتگی</div><div class="notice">هر روز را جداگانه فعال کنید و ساعت روشن و خاموش شدن همان روز را تعیین کنید.</div><div id="days"></div><button class="goldBtn" onclick="saveSchedule()">ذخیره تقویم هفتگی</button></section>
 <section class="card"><div class="settingsToggle" onclick="document.getElementById('settings').classList.toggle('hidden')"><span>⚙ تنظیمات دستگاه</span><span>⌄</span></div><div id="settings" class="hidden">
 <div class="cardTitle" style="margin-top:18px">اتصال به وای‌فای خانه</div>
@@ -65,12 +74,25 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:4px;}
 const $=id=>document.getElementById(id);
 let state=null, schedule=[], renderScheduleKey='', scheduleDirty=false;
 const daysFa=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
-let apiBase='';
-function chooseApiBase(){
-  if(location.protocol==='http:' && (location.hostname==='192.168.4.1'||location.hostname.endsWith('.local')||location.hostname.startsWith('192.168.'))) return location.origin;
-  try{return localStorage.getItem('deltaMiniDeviceBase')||'http://192.168.4.1';}catch{return 'http://192.168.4.1';}
+// Probe read-only state before selecting a route. Never replay a write after an ambiguous failure.
+const AP_BASE='http://192.168.4.1';
+let apiBase='', routeProbe=null;
+function savedBase(){try{const x=localStorage.getItem('deltaMiniDeviceBase')||'';return /^http:\/\/(?:192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})$/.test(x)?x:'';}catch{return '';}}
+function localOrigin(){return location.protocol==='http:'&&(location.hostname==='192.168.4.1'||location.hostname.endsWith('.local')||/^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname))?location.origin:'';}
+async function request(base,path,body,timeout=3500){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);
+ try{const r=await fetch(base+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/x-www-form-urlencoded'}:{},body:body?new URLSearchParams(body):undefined,cache:'no-store',mode:'cors',signal:ctrl.signal});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw Error(j.error||'پاسخ نامعتبر');if(path==='/api/state'&&j.device!=='delta-mini')throw Error('دستگاه نامعتبر');return j;}finally{clearTimeout(timer);}
 }
-apiBase=chooseApiBase().replace(/\/$/,'');
+async function findRoute(){
+ if(routeProbe)return routeProbe;
+ routeProbe=(async()=>{const candidates=[...new Set([localOrigin(),apiBase,savedBase(),AP_BASE].filter(Boolean))];
+ // Probe in parallel; prefer an already working route, then LAN, then AP.
+ const results=await Promise.all(candidates.map(async base=>{try{const s=await request(base,'/api/state',null,2500);return {base,s};}catch{return null;}}));
+ const hit=results.find(Boolean);if(!hit){apiBase='';throw Error('مسیر ارتباطی در دسترس نیست');}apiBase=hit.base;
+ if(hit.s.sta&&hit.s.ip&&hit.s.ip!=='0.0.0.0'){try{localStorage.setItem('deltaMiniDeviceBase','http://'+hit.s.ip);}catch{}}
+ return hit.s;})();
+ try{return await routeProbe;}finally{routeProbe=null;}
+}
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
 function tick(){
  const d=new Date();
@@ -94,8 +116,10 @@ $('days').addEventListener('change',e=>{
  schedule[i][field]=field==='enabled'?el.checked:el.value;scheduleDirty=true;
 });
 async function api(path,body){
- const opts={method:body?'POST':'GET',headers:body?{'Content-Type':'application/x-www-form-urlencoded'}:{},body:body?new URLSearchParams(body):undefined,cache:'no-store',mode:'cors'};
- const r=await fetch(apiBase+path,opts);if(!r.ok)throw Error('HTTP '+r.status);return r.json();
+ if(!body){if(path==='/api/state')return await findRoute();await findRoute();return await request(apiBase,path,null,path==='/api/wifi/scan'?20000:3500);}
+ // Confirm route with a read before a command; do not retry a possibly executed POST.
+ if(commandBusy)throw Error('فرمان قبلی در حال اجراست');commandBusy=true;revision++;
+ try{await findRoute();const base=apiBase;return await request(base,path,body,6000);}catch(e){apiBase='';throw Error('پاسخ فرمان دریافت نشد؛ وضعیت را بررسی کنید. '+e.message);}finally{commandBusy=false;revision++;}
 }
 function updateTimers(s){
  const on=s.onTimer?Math.max(0,Math.ceil((window._onEnd-Date.now())/1000)):0;
@@ -111,8 +135,8 @@ function paint(s){
  updateTimers(s);
  if(!scheduleDirty&&Array.isArray(s.schedule)&&scheduleKey(s.schedule)!==renderScheduleKey){schedule=s.schedule.map(x=>({...x}));renderDays();}
 }
-async function refresh(){try{const s=await api('/api/state');paint(s);}catch(e){$('net').textContent='ارتباط با ماژول برقرار نیست · '+e.message;}}
-$('power').onclick=async()=>{try{const r=await api('/api/relay',{on:state&&state.on?'0':'1'});paint(r);toast('وضعیت لوستر تغییر کرد');}catch(e){toast('ارسال فرمان ناموفق بود: '+e.message);}};
+let refreshing=false,commandBusy=false,revision=0; async function refresh(){if(refreshing||commandBusy)return;refreshing=true;const rev=revision;try{const s=await api('/api/state');if(!commandBusy&&rev===revision)paint(s);}catch(e){$('net').textContent='ارتباط با ماژول برقرار نیست؛ تلاش مجدد…';}finally{refreshing=false;}}
+$('power').onclick=async()=>{if(!state)return toast('ابتدا ارتباط دستگاه را برقرار کنید');try{const r=await api('/api/relay',{on:state&&state.on?'0':'1'});paint(r);toast('وضعیت چراغ تغییر کرد');}catch(e){toast('ارسال فرمان ناموفق بود: '+e.message);}};
 async function setTimer(which){
  const n=Number($(which==='on'?'onDelay':'offDelay').value);
  if(!Number.isInteger(n)||n<1||n>10080)return toast('زمان باید بین ۱ تا ۱۰۰۸۰ دقیقه باشد');
@@ -146,7 +170,7 @@ async function syncTime(){
  try{const d=new Date(),tz=-d.getTimezoneOffset();await api('/api/time',{epoch:String(Math.floor(d.getTime()/1000)),tz:String(tz)});toast('ساعت ماژول همگام شد');}
  catch(e){toast('همگام‌سازی ساعت ناموفق بود: '+e.message);}
 }
-setInterval(updateTimers,1000);setInterval(refresh,5000);
+setInterval(updateTimers,1000);setInterval(refresh,4000);
 
 async function boot(){schedule=daysFa.map(()=>({enabled:false,on:'18:00',off:'23:00'}));renderDays();await refresh();await syncTime();}
 boot();
@@ -203,15 +227,15 @@ function dibaWords(){
 function dibaCommand(raw){
  const t=dibaNormalize(raw);$('voiceTranscript').textContent='متن خام دیبا: '+raw;
  if(!t)return;
- if(/(?:لوستر|چراغ|لامپ).*(روشن)|روشن.*(?:لوستر|چراغ|لامپ)|روشنش کن/.test(t)){api('/api/relay',{on:'1'}).then(paint).catch(e=>vStatus(e.message));vStatus('فرمان روشن‌کردن ارسال شد.');return;}
- if(/(?:لوستر|چراغ|لامپ).*(خاموش)|خاموش.*(?:لوستر|چراغ|لامپ)|خاموشش کن/.test(t)){api('/api/relay',{on:'0'}).then(paint).catch(e=>vStatus(e.message));vStatus('فرمان خاموش‌کردن ارسال شد.');return;}
  const nums={'یه':1,'یک':1,'دو':2,'سه':3,'چهار':4,'پنج':5,'شش':6,'هفت':7,'هشت':8,'نه':9,'ده':10,'یازده':11,'دوازده':12,'پانزده':15,'بیست':20,'سی':30,'چهل':40,'پنجاه':50,'شصت':60,'نیم':30};
- let n=0;const digit=t.match(/(?:^|\\s)(\\d{1,3})(?:\\s|$)/);if(digit)n=Number(digit[1]);else for(const [w,v] of Object.entries(nums)){if(t.includes(w)){n=v;break;}}
+ let n=0;const digit=t.match(/(?:^|\s)(\d{1,3})(?:\s|$)/);if(digit)n=Number(digit[1]);else for(const [w,v] of Object.entries(nums)){if(t.includes(w)){n=v;break;}}
  const unit=t.includes('ساعت')?60:t.includes('ثانیه')?1:1;let mins=n*unit;if(t.includes('ثانیه'))mins=Math.max(1,Math.ceil(n/60));
  if(n>0&&/دیگه|بعد|تایمر/.test(t)&&/(روشن|خاموش)/.test(t)){
   const action=/خاموش/.test(t)?'off':'on';api('/api/timer',{action,minutes:String(Math.max(1,mins))}).then(paint).catch(e=>vStatus(e.message));vStatus(`تایمر ${action==='off'?'خاموش':'روشن'} شدن ثبت شد.`);return;
  }
- vStatus('فرمان واضح تشخیص داده نشد؛ بگو: چراغ روشن، چراغ خاموش، لوستر روشن یا لوستر خاموش.');
+ if(/(?:لوستر|چراغ|لامپ).*(روشن)|روشن.*(?:لوستر|چراغ|لامپ)|روشنش کن/.test(t)){api('/api/relay',{on:'1'}).then(paint).catch(e=>vStatus(e.message));vStatus('فرمان روشن‌کردن ارسال شد.');return;}
+ if(/(?:لوستر|چراغ|لامپ).*(خاموش)|خاموش.*(?:لوستر|چراغ|لامپ)|خاموشش کن/.test(t)){api('/api/relay',{on:'0'}).then(paint).catch(e=>vStatus(e.message));vStatus('فرمان خاموش‌کردن ارسال شد.');return;}
+ vStatus('فرمان واضح تشخیص داده نشد؛ بگو: چراغ روشن، چراغ خاموش.');
 }
 async function dibaStart(){
  try{
