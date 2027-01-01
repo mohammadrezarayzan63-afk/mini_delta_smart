@@ -126,11 +126,12 @@ $('days').addEventListener('change',e=>{
 });
 async function api(path,body){
  if(!body){if(path==='/api/state')return await findRoute();await findRoute();return await request(apiBase,path,null,path==='/api/wifi/scan'?20000:3500);}
- // Confirm route with a read before a command; do not retry a possibly executed POST.
+ // Use the last working route directly; never retry an uncertain POST.
  if(commandBusy)throw Error('فرمان قبلی در حال اجراست');commandBusy=true;revision++;
- try{await findRoute();const base=apiBase;return await request(base,path,body,6000);}catch(e){apiBase='';throw Error('پاسخ فرمان دریافت نشد؛ وضعیت را بررسی کنید. '+e.message);}finally{commandBusy=false;revision++;}
+ try{if(!apiBase)await findRoute();const base=apiBase;return await request(base,path,body,6000);}catch(e){apiBase='';throw Error('پاسخ فرمان دریافت نشد؛ وضعیت را بررسی کنید. '+e.message);}finally{commandBusy=false;revision++;}
 }
 function updateTimers(s){
+ if(!s)return;
  const on=s.onTimer?Math.max(0,Math.ceil((window._onEnd-Date.now())/1000)):0;
  const off=s.offTimer?Math.max(0,Math.ceil((window._offEnd-Date.now())/1000)):0;
  $('onTimerStatus').textContent=s.onTimer?`فعال · ${on} ثانیه باقی‌مانده`:'غیرفعال';
@@ -150,7 +151,15 @@ $('power').classList.toggle('on',!!s.on);$('state').textContent=s.on?'روشن':
  if(!scheduleDirty&&Array.isArray(s.schedule)&&scheduleKey(s.schedule)!==renderScheduleKey){schedule=s.schedule.map(x=>({...x}));renderDays();}
 }
 let refreshing=false,commandBusy=false,revision=0; async function refresh(){if(refreshing||commandBusy)return;refreshing=true;const rev=revision;try{const s=await api('/api/state');if(!commandBusy&&rev===revision)paint(s);}catch(e){$('net').textContent='ارتباط با ماژول برقرار نیست؛ تلاش مجدد…';}finally{refreshing=false;}}
-$('power').onclick=async()=>{if(!state)return toast('ابتدا ارتباط دستگاه را برقرار کنید');try{const r=await api('/api/relay',{on:state&&state.on?'0':'1'});paint(r);toast('وضعیت چراغ تغییر کرد');}catch(e){toast('ارسال فرمان ناموفق بود: '+e.message);}};
+$('power').onclick=async()=>{
+ if(!state)return toast('ابتدا ارتباط دستگاه را برقرار کنید');
+ if(commandBusy)return;
+ const previous=state, target=!state.on;
+ // Immediate visual feedback; the module response remains authoritative.
+ $('power').classList.toggle('on',target);$('state').textContent=target?'روشن':'خاموش';$('state').classList.toggle('on',target);
+ try{const r=await api('/api/relay',{on:target?'1':'0'});paint(r);}
+ catch(e){paint(previous);toast('ارسال فرمان ناموفق بود؛ وضعیت دستگاه را بررسی کنید.');refresh();}
+};
 async function setTimer(which){
  const n=Number($(which==='on'?'onDelay':'offDelay').value);
  if(!Number.isInteger(n)||n<1||n>10080)return toast('زمان باید بین ۱ تا ۱۰۰۸۰ دقیقه باشد');
@@ -192,7 +201,7 @@ $('installApp').onclick=async()=>{
  const help=$('installHelp');help.classList.remove('hidden');
  help.textContent='در مرورگر موبایل، از منوی مرورگر گزینه «افزودن به صفحه اصلی» یا «نصب برنامه» را انتخاب کنید. در آیفون از Safari، اشتراک‌گذاری و سپس Add to Home Screen را بزنید. نصب به پشتیبانی مرورگر و نشانی HTTPS بستگی دارد.';
 };
-setInterval(updateTimers,1000);setInterval(refresh,4000);
+setInterval(()=>{if(state)updateTimers(state);},1000);setInterval(refresh,4000);
 
 async function boot(){schedule=daysFa.map(()=>({enabled:false,on:'18:00',off:'23:00'}));renderDays();await refresh();}
 boot();
