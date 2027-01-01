@@ -73,6 +73,7 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:4px;}
 <button class="goldBtn" id="installApp" type="button">افزودن برنامه به صفحه اصلی موبایل</button><div class="notice hidden" id="installHelp"></div>
 <div class="cardTitle" style="margin-top:18px">اتصال به وای‌فای خانه</div>
 <button class="goldBtn" id="scanWifiBtn" type="button">جست‌وجوی شبکه‌های اطراف</button>
+<div class="notice" id="savedWifi">شبکه ذخیره‌شده: در حال دریافت…</div>
 <select class="field" id="wifiList"><option value="">ابتدا جست‌وجوی شبکه‌ها را بزنید</option></select>
 <label class="notice">رمز عبور شبکه انتخاب‌شده</label><input class="field" id="pass" type="password" autocomplete="new-password" placeholder="رمز وای‌فای">
 <button class="goldBtn" onclick="saveWifi()">ذخیره و اتصال</button>
@@ -140,6 +141,8 @@ function updateTimers(s){
 let lastTimeSync=0;
 function paint(s){
  state=s;
+ $('savedWifi').textContent='شبکه ذخیره‌شده: '+(s.savedSsid||'هیچ شبکه‌ای ذخیره نشده');
+ if(s.savedSsid && !$('wifiList').dataset.scanned){const list=$('wifiList');list.innerHTML='';const o=document.createElement('option');o.value=s.savedSsid;o.textContent=s.savedSsid;list.appendChild(o);}
  if(Date.now()-lastTimeSync>3600000&&!commandBusy){lastTimeSync=Date.now();setTimeout(()=>syncTime(),0);}
 $('power').classList.toggle('on',!!s.on);$('state').textContent=s.on?'روشن':'خاموش';$('state').classList.toggle('on',!!s.on);
  $('net').textContent=s.sta?`متصل به وای‌فای خانه · ${s.ip||''}`:'متصل به شبکه محلی DELTA MINI';
@@ -162,7 +165,7 @@ async function saveSchedule(){
 }
 async function scanWifi(){
  $('wifiInfo').textContent='در حال جست‌وجوی شبکه‌های اطراف…';
- try{const r=await api('/api/wifi/scan');const list=$('wifiList');list.innerHTML='';
+ try{const r=await api('/api/wifi/scan');const list=$('wifiList');list.dataset.scanned='1';list.innerHTML='';
  if(!r.networks?.length){list.innerHTML='<option value="">شبکه‌ای پیدا نشد؛ دوباره جست‌وجو کنید</option>';}
  else{r.networks.sort((a,b)=>b.rssi-a.rssi);r.networks.forEach(n=>{const o=document.createElement('option');o.value=n.ssid;o.textContent=n.ssid+' · '+n.rssi+' dBm'+(n.secure?' 🔒':' · بدون رمز');list.appendChild(o);});}
  $('wifiInfo').textContent=`${r.networks?.length||0} شبکه پیدا شد. شبکه موردنظر را انتخاب و رمز را وارد کن.`;
@@ -176,7 +179,7 @@ async function saveWifi(){
   await api('/api/wifi',{ssid,pass});$('wifiInfo').textContent='اطلاعات ذخیره شد؛ در حال اتصال به روتر…';
   // Save the LAN address on this browser for future use from the HTTPS-hosted app.
   for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,1000));try{const s=await api('/api/state');if(s.sta&&s.ip&&s.ip!=='0.0.0.0'){localStorage.setItem('deltaMiniDeviceBase','http://'+s.ip);$('wifiInfo').textContent='اتصال برقرار شد. نشانی محلی دستگاه برای استفاده بعدی از نسخه HTTPS ذخیره شد: '+s.ip;break;}}catch{}}
-  toast('تنظیمات وای‌فای ذخیره شد');
+  toast('اطلاعات شبکه در ماژول ذخیره شد؛ وضعیت اتصال را بررسی کنید');
  }catch(e){$('wifiInfo').textContent='ذخیره وای‌فای ناموفق بود: '+e.message;}
 }
 async function syncTime(){
@@ -298,5 +301,4 @@ if(localStorage.getItem('deltaMiniVoice')==='1'){
  const resumeDiba=()=>{if($('voiceToggle').checked&&!dibaActive){document.removeEventListener('pointerdown',resumeDiba,true);dibaStart();}};
  document.addEventListener('pointerdown',resumeDiba,true);
 }
-</script><script>if("serviceWorker" in navigator && location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("SW",e)));}</script></body></html>
-)DELTAHTML";
+</script><script>if("serviceWorker" in navigator && location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("SW",e)));}</script></body></html>)DELTAHTML";
