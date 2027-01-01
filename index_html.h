@@ -87,8 +87,8 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:4px;}
 </div></section><div class="footer">DELTA SMART HOME · DELTA MINI</div></main><div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
-const eventNames={boot:'راه‌اندازی مجدد و بازیابی وضعیت',timer_on:'تایمر روشن شدن',timer_off:'تایمر خاموش شدن',schedule:'تقویم هفتگی',api_relay:'فرمان دریافتی از برنامه'};
-async function showHistory(){const el=document.getElementById('relayHistory');try{if(!apiBase)await findRoute();const h=await request(apiBase,'/api/history',null,3500);el.replaceChildren();for(const e of h.events){const line=document.createElement('div');line.textContent=(eventNames[e.source]||e.source)+' — '+(e.on?'روشن':'خاموش')+' — ثانیه '+Math.floor(e.ms/1000)+' پس از راه‌اندازی';el.appendChild(line);}if(!h.events.length)el.textContent='رویدادی ثبت نشده است.';}catch{el.textContent='دریافت تاریخچه ممکن نشد.';}}
+const eventNames={boot:'راه‌اندازی مجدد و بازیابی وضعیت',timer_on:'تایمر روشن شدن',timer_off:'تایمر خاموش شدن',schedule:'تقویم هفتگی',api_relay:'فرمان دریافتی از برنامه',arm_on:'تنظیم تایمر روشن شدن',arm_off:'تنظیم تایمر خاموش شدن'};
+async function showHistory(){const el=document.getElementById('relayHistory');try{if(!apiBase)await findRoute();const h=await request(apiBase,'/api/history',null,3500);el.replaceChildren();for(const e of h.events){const line=document.createElement('div');line.textContent=(eventNames[e.source]||e.source)+' — '+(e.on?'روشن':'خاموش')+' — ثانیه '+Math.floor(e.ms/1000)+' پس از راه‌اندازی';el.appendChild(line);}if(!h.events.length)el.textContent='رویدادی ثبت نشده است.';const detail=document.createElement('div');detail.textContent='آخرین تنظیم روشن: '+(h.onTimerDetail||'—')+' | خاموش: '+(h.offTimerDetail||'—');el.prepend(detail);}catch{el.textContent='دریافت تاریخچه ممکن نشد.';}}
  document.getElementById('historyRefresh').onclick=showHistory;
 let state=null, schedule=[], renderScheduleKey='', scheduleDirty=false;
 const daysFa=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
@@ -170,9 +170,11 @@ $('power').onclick=async()=>{
  catch(e){paint(previous);toast('ارسال فرمان ناموفق بود؛ وضعیت دستگاه را بررسی کنید.');refresh();}
 };
 async function setTimer(which){
- const n=Number($(which==='on'?'onDelay':'offDelay').value);
+ const field=$(which==='on'?'onDelay':'offDelay');
+ const raw=field.value.trim().replace(/[۰-۹٠-٩]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.includes(d)?'۰۱۲۳۴۵۶۷۸۹'.indexOf(d):'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+ const n=/^\d{1,5}$/.test(raw)?Number(raw):NaN;
  if(!Number.isInteger(n)||n<1||n>10080)return toast('زمان باید بین ۱ تا ۱۰۰۸۰ دقیقه باشد');
- try{paint(await api('/api/timer',{action:which,minutes:String(n)}));toast('تایمر ذخیره شد');}catch(e){toast('تنظیم تایمر ناموفق بود: '+e.message);}
+ try{paint(await api('/api/timer',{action:which,minutes:String(n)}));toast('تایمر '+(which==='on'?'روشن شدن':'خاموش شدن')+' · '+n+' دقیقه ثبت شد');}catch(e){toast('تنظیم تایمر ناموفق بود: '+e.message);}
 }
 async function saveSchedule(){
  try{const b={};schedule.forEach((x,i)=>{b['e'+i]=x.enabled?'1':'0';b['a'+i]=x.on;b['b'+i]=x.off;});
